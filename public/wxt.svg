@@ -1,0 +1,15 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- background -->
+  <rect width="100" height="100" fill="#2d3640"/>
+
+  <!-- blue lens (handle left) -->
+  <g transform="translate(80 20) scale(-3 3)">
+    <path d="M18.916 17.717 15.2 14.042a8.043 8.043 0 1 0-1.053 1.069l3.709 3.672a.75.75 0 0 0 1.056-1.066h.004ZM2.5 9a6.5 6.5 0 1 1 11.229 4.446.695.695 0 0 0-.116.077.752.752 0 0 0-.086.132A6.492 6.492 0 0 1 2.5 9Z"
+          fill="#2d8cff"/>
+  </g>
+
+  <!-- prohibition ring and slash drawn last so they sit on top -->
+  <circle cx="50" cy="50" r="40" stroke="#ff4c4c" stroke-width="8" fill="none"/>
+  <line x1="25" y1="25" x2="75" y2="75" stroke="#ff4c4c" stroke-width="8"/>
+</svg>

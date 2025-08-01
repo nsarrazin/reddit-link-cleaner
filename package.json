@@ -1,0 +1,41 @@
+{
+  "name": "reddit-link-cleaner",
+  "displayName": "Reddit Search Link Cleaner",
+  "description": "Remove automatically generated search links from reddit comments.",
+  "author": "Nathan Sarrazin",
+  "keywords": [
+    "wxt",
+    "extension",
+    "reddit",
+    "browser"
+  ],
+  "private": true,
+  "license": "MIT",
+  "icon": "public/icon/128.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nsarrazin/reddit-link-cleaner"
+  },
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox",
+    "compile": "tsc --noEmit",
+    "postinstall": "wxt prepare",
+    "lint": "prettier --check . && eslint .",
+    "format": "prettier --write .",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.38.0",
+    "eslint": "^9.32.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.8.3",
+    "wxt": "^0.20.7"
+  }
+}
