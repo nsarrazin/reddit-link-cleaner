@@ -3,28 +3,22 @@
  * into plain text, both for the initial page load and for any dynamically
  * inserted comments.
  */
+
 export default defineContentScript({
   matches: ["*://*.reddit.com/*"],
   runAt: "document_idle",
 
   main() {
     const stripTrackers = (root: ParentNode) => {
-      // Work on a static array because we’ll mutate the DOM while iterating
-      const trackers = [
-        ...root.querySelectorAll<HTMLElement>("search-telemetry-tracker"),
-      ];
-
-      trackers.forEach((tracker) => {
-        // If the tracker wraps a <a> whose href starts with /search, grab the text
-        const link = tracker.querySelector<HTMLAnchorElement>(
-          'a[href*="/search/"]',
-        );
-        const replacementText =
-          link?.textContent?.trim() || tracker.textContent || "";
-
-        // Replace the whole tracker element with a plain text node
-        tracker.replaceWith(document.createTextNode(replacementText));
-      });
+      /**
+       * We only target trackers with the "post_detail/view/highlight" attribute.
+       * This prevents the extension from accidentally removing critical UI elements,
+       * such as subreddit search results, which use "search/view/post".
+       */
+      const VIEW_EVENT = "post_detail/view/highlight";
+      const selector = `search-telemetry-tracker[view-events="${VIEW_EVENT}"]`;
+      root.querySelectorAll<HTMLElement>(selector)
+        .forEach(handlePostViewHighlightTracker);
     };
 
     // Clean what’s already on screen
@@ -42,5 +36,30 @@ export default defineContentScript({
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
+
+    /**
+     * Removes the tracker while preserving its text. 
+     * To maintain natural spacing and DOM cleanliness, it attempts to merge 
+     * the extracted text into existing adjacent text nodes.
+     */
+    function handlePostViewHighlightTracker(tracker: HTMLElement) {
+      // Extract the text from the tracker and trim it to
+      const text = tracker.textContent.trim() || "";
+      const parentEl = tracker.parentElement;
+      if (!parentEl) return;
+
+      const prevEl = tracker.previousSibling;
+      const nextEl = tracker.nextSibling;
+
+      if (prevEl?.nodeType === Node.TEXT_NODE) {
+        prevEl.textContent = `${prevEl.textContent?.trimEnd()} ${text}`;
+      } else if (nextEl?.nodeType === Node.TEXT_NODE) {
+        nextEl.textContent = `${text} ${nextEl.textContent?.trimStart()}`;
+      } else {
+        parentEl?.insertBefore(document.createTextNode(` ${text} `), tracker);
+      }
+
+      tracker.remove();
+    }
   },
 });
